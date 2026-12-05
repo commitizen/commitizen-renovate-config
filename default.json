@@ -28,6 +28,12 @@
         "maintenance", 
         "renovate"
       ]
+    },
+    {
+      "description": "Packages the commitizen maintainers publish skip the 3-day wait from npm:unpublishSafe. Each version is approved through npm staged publishing.",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["commitizen", "cz-conventional-changelog", "@commitizen/**"],
+      "minimumReleaseAge": "0 days"
     }
   ]
 }
