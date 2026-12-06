@@ -1,6 +1,6 @@
 {
   "extends": [
-    "config:base", 
+    "config:recommended",
     "group:allNonMajor",
     ":separateMultipleMajorReleases",
     ":automergeMinor",
@@ -8,29 +8,27 @@
     ":automergeRequireAllStatusChecks",
     ":ignoreUnstable",
     ":enableVulnerabilityAlertsWithLabel(security)",
-    ":rebaseStalePrs", 
+    ":rebaseStalePrs",
     ":npm",
-    "npm:unpublishSafe"
+    "security:minimumReleaseAgeNpm"
+  ],
+  "assignees": [
+    "jimthedev",
+    "AndersDJohnson",
+    "LinusU",
+    "pgoodjohn",
+    "dmwelch"
+  ],
+  "assigneesSampleSize": 2,
+  "bumpVersion": "patch",
+  "commitMessagePrefix": "chore(deps):",
+  "labels": [
+    "maintenance",
+    "renovate"
   ],
   "packageRules": [
     {
-      "assignees": [
-        "jimthedev",
-        "AndersDJohnson",
-        "LinusU",
-        "pgoodjohn",
-        "dmwelch"
-      ],
-      "assigneesSampleSize": 2,
-      "bumpVersion": "patch",
-      "commitMessagePrefix": "chore(deps)",
-      "labels": [
-        "maintenance", 
-        "renovate"
-      ]
-    },
-    {
-      "description": "Packages the commitizen maintainers publish skip the 3-day wait from npm:unpublishSafe. Each version is approved through npm staged publishing.",
+      "description": "Packages the commitizen maintainers publish skip the 3-day wait from security:minimumReleaseAgeNpm. Each version is approved through npm staged publishing.",
       "matchDatasources": ["npm"],
       "matchPackageNames": ["commitizen", "cz-conventional-changelog", "@commitizen/**"],
       "minimumReleaseAge": "0 days"
